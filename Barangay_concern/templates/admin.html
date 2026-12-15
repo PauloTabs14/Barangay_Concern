@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Barangay Concern Desk</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="stylesheet" href="/admin.css">
+</head>
+{% macro icon(key) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ {
+'home':'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'list':'M8 5h13M8 12h13M8 19h13M3 5h1M3 12h1M3 19h1',
+'check':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M8 12l3 3 5-6',
+'warning':'M12 3 2 21h20L12 3z M12 10v4m0 3v.2',
+'search':'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6',
+'clock':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M12 7v5l3 2',
+'inbox':'M3 13l3-9h12l3 9v7H3z M3 13h6l1 3h4l1-3h6',
+'link':'M14 3h7v7M21 3 10 14M10 5H4v15h15v-6',
+'logout':'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5',
+'refresh':'M20 9a8 8 0 1 0 0 6M20 4v5h-5',
+'menu':'M3 6h18M3 12h18M3 18h18',
+'up':'M5 16l7-7 7 7M5 10l7-7 7 7',
+'mid':'M5 9h14M5 15h14',
+'down':'M5 8l7 7 7-7M5 14l7 7 7-7',
+'unknown':'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0 M9 9a3 3 0 1 1 4 3l-1 1v1m0 3v.1',
+'person':'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M4 21a8 7 0 1 1 16 0',
+'edit':'M4 16 17 3l4 4L8 20l-5 1z M14 6l4 4',
+'close':'M6 6l12 12M18 6 6 18'
+}[key] }}"/></svg>
+{%- endmacro %}
+<body data-catalog="{{ catalog|tojson|forceescape }}">
+<div id="scrim" hidden></div>
+<aside id="sidebar" aria-label="Pangunahing menu">
+  <div class="brand"><img src="/logo.png" alt=""><div>Barangay Sto. Niño<strong>Concern Desk</strong></div></div>
+  <button id="closeMenu" aria-label="Isara ang menu">{{icon('close')}}</button>
+  <nav id="views" aria-label="Mga listahan">
+  {% for key,label,symbol in [('dashboard','Dashboard','home'),('active','Aktibong Concern','inbox'),('review','Kailangan ng Pagsusuri','edit'),('completed','Tapos na','check'),('all','Lahat ng Concern','list')] %}
+    <button data-view="{{key}}">{{icon(symbol)}}{{label}}</button>
+  {% endfor %}
+    <button id="kbOpen">{{icon('list')}}Knowledge Base</button>
+  </nav>
+  <div class="foot"><a href="/">{{icon('link')}}Public Board</a><button id="logoutBtn">{{icon('logout')}}Mag-logout</button></div>
+</aside>
+<main>
+  <header class="top">
+    <button id="menu" aria-label="Buksan ang menu" aria-expanded="false" aria-controls="sidebar">{{icon('menu')}}</button>
+    <h1 id="pageTitle">Dashboard</h1>
+    <small id="lastUpdate"></small>
+    <button id="refresh" aria-label="I-refresh">{{icon('refresh')}}<span>I-refresh</span></button>
+    <span class="user">{{icon('person')}}{{reviewer}}</span>
+  </header>
+  <div class="content">
+  <div id="overview">
+    <h2>Buod ng mga concern <small>Lahat ng ulat</small></h2>
+    <div class="cards">
+    {% for key, id, label, symbol in [('','totalCount','Kabuuang Concern','list'),('natanggap','receivedCount','Natanggap','inbox'),('sinisiyasat','investigatingCount','Sinisiyasat','search'),('naaksyunan','resolvedCount','Naaksyunan','edit'),('tapos','doneCount','Tapos','check')] %}
+      <button data-workflow="{{key}}">{{icon(symbol)}}<strong id="{{id}}">—</strong><span>{{label}}</span></button>
+    {% endfor %}
+    </div>
+    <div class="bar"><h2>Antas ng mga Aktibong Concern <small id="activeTotal"></small></h2>
+      <button id="activeReview">{{icon('edit')}}Kailangan ng pagsusuri <b id="reviewCount">—</b></button>
+    </div>
+    <div class="cards">
+    {% for key,label,symbol in [('mataas','Mataas','up'),('katamtaman','Katamtaman','mid'),('mababa','Mababa','down'),('unknown','Hindi pa Natatasa','unknown')] %}
+      <button data-group="{{key}}">{{icon(symbol)}}<strong>—</strong><span>{{label}}</span></button>
+    {% endfor %}
+    </div>
+  </div>
+  <small id="legacyNote" hidden></small>
+  <section id="queue" aria-labelledby="adminConcernsTitle">
+    <div class="bar"><h2 id="adminConcernsTitle">Mga concern</h2><span id="resultCount" role="status"></span></div>
+    <form id="filters" autocomplete="off">
+      <div class="queue-fields">
+        <label>Hanapin<input type="search" id="searchInput" name="search" maxlength="200" placeholder="Ticket, pamagat o pangalan" title="Maaari ring hanapin ang paglalarawan, orihinal na kuwento, palatandaan at cellphone."></label>
+        <label>Ayusin ayon sa<select name="sort" id="sort">
+          <option value="priority">Pinakamataas na Priyoridad</option>
+          <option value="waiting">Pinakamatagal na Naghihintay</option>
+          <option value="newest">Pinakabagong Ulat</option>
+          <option value="oldest">Pinakalumang Ulat</option>
+        </select></label>
+        <button id="reset" type="button">I-reset ang mga filter</button>
+      </div>
+      <details id="advanced"><summary>Karagdagang filter</summary>
+        <div class="queue-fields">
+          <label>Status<select name="status" id="statusFilter"><option value="">Lahat</option></select></label>
+          <label>Pagkaapurahan<select name="urgency"><option value="">Lahat</option><option value="mataas">Mataas</option><option value="katamtaman">Katamtaman</option><option value="mababa">Mababa</option><option value="unknown">Hindi pa natatasa</option></select></label>
+          <label>Uri<select name="category"><option value="">Lahat</option></select></label>
+          <label>Lugar<select name="location" id="locationFilter"><option value="">Lahat</option>{% for place in locations %}<option>{{ place }}</option>{% endfor %}</select></label>
+          <label>Paglalathala<select name="privacy_status"><option value="">Lahat</option></select></label>
+          <label>Moderasyon<select name="moderation">
+            <option value="">Lahat</option><option value="pending">Para sa moderasyon</option>
+            <option value="legitimate">Kinumpirma</option><option value="duplicate">Duplicate</option>
+            <option value="spam">Spam</option><option value="outside">Hindi saklaw</option>
+            <option value="restored">Ibinalik</option><option value="clear">Walang tanda</option>
+          </select></label>
+          <label>Pagsusuri<select name="review"><option value="">Lahat</option><option value="yes">Kailangan ng pagsusuri</option><option value="no">Walang tanda ng pagsusuri</option></select></label>
+        </div>
+      </details>
+    </form>
+    <div id="filterSummary"></div>
+    <p id="dashboardError" role="alert"></p>
+    <div class="table-wrap">
+      <table class="admin-table" aria-label="Mga concern ayon sa napiling ayos">
+        <thead><tr><th>Ticket at concern</th><th>Uri</th><th>Lugar</th><th>Priyoridad</th><th>Tagal at petsa (PH)</th><th>Status</th><th>Aksyon</th></tr></thead>
+        <tbody id="concernRows"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" hidden>Walang tugmang concern. Baguhin ang hanap o i-reset ang mga filter.</div>
+    <div class="pager"><label>Bawat pahina <select id="size"><option>10</option><option selected>25</option><option>50</option></select></label>
+      <button id="prev">Nakaraan</button><span id="pageInfo"></span><button id="next">Susunod</button>
+    </div>
+  </section>
+  <small>Oras sa Pilipinas · Gabay sa pagtalakay ang pagkakasunod. Suriin din ang pinakamatagal na naghihintay.</small>
+  </div>
+</main>
+<dialog id="details" aria-labelledby="detailTitle">
+  <header><div class="bar"><div id="detailMeta"></div><button id="closeDetail" aria-label="Isara">{{icon('close')}}</button></div>
+    <h2 id="detailTitle">Detalye</h2>
+    <div role="tablist" aria-label="Detalye ng concern">
+      {% for key,label in [('info','Impormasyon'),('assessment','Pagsusuri'),('manage','Pamamahala'),('history','Kasaysayan')] %}
+      <button id="tab-{{key}}" role="tab" aria-controls="{{key}}">{{label}}</button>
+      {% endfor %}
+    </div>
+  </header>
+  <div id="detailBody">
+    <div id="info" aria-description="Cellphone at iba pang detalye para sa awtorisadong opisyal lamang." role="tabpanel" aria-labelledby="tab-info" tabindex="0"></div>
+    <div id="assessment" role="tabpanel" aria-labelledby="tab-assessment" tabindex="0" hidden></div>
+    <div id="history" role="tabpanel" aria-labelledby="tab-history" tabindex="0" hidden></div>
+    <div id="manage" role="tabpanel" aria-labelledby="tab-manage" tabindex="0" hidden></div>
+  </div>
+  <footer><span id="editMessage" role="status"></span><span id="editError" role="alert"></span>
+    <button id="closeFooter">Isara</button></footer>
+</dialog>
+<dialog id="kb" aria-labelledby="kbHeading">
+  <header><div class="bar"><h2 id="kbHeading">Knowledge Base</h2><button id="kbClose">Isara</button></div></header>
+  <section id="kbBody">
+    <div id="kbList">
+      <div id="kbCounts"></div>
+      <div class="kbGrid">
+        <label>Hanapin<input id="kbSearch" type="search" placeholder="Pamagat o tanong"></label>
+        <label>Kategorya<select id="kbCategory"></select></label>
+        <label>Beripikasyon<select id="kbCheck"><option value="">Lahat</option><option value="verified">Beripikado</option><option value="pending">Hindi beripikado</option><option value="review">Kailangang suriin</option></select></label>
+        <label>Paglalathala<select id="kbState"></select></label>
+      </div>
+      <div class="bar"><button class="primary" id="kbNew">Magdagdag ng artikulo</button><button id="kbReload">I-refresh</button></div>
+      <div id="kbRows"></div>
+    </div>
+    <div id="kbEdit" hidden>
+      <div class="bar"><button id="kbBack">Bumalik sa listahan</button><strong id="kbVersion"></strong></div>
+      <p>Gumamit lamang ng sangguniang puwedeng ipakita sa publiko. Kapag nag-save, magiging draft muli ang artikulo.</p>
+      <form id="kbForm" class="kbGrid"></form>
+      <div id="kbActions" class="bar"></div>
+      <pre id="kbPreview" hidden></pre>
+      <details><summary>Kasaysayan ng mga rebisyon</summary><div id="kbHistory"></div></details>
+    </div>
+  </section>
+  <footer><span id="kbMsg" role="status"></span></footer>
+</dialog>
+<script src="/admin.js"></script>
+</body>
+</html>
