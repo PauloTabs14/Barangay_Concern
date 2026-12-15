@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barangay Sto. Niño | Concern Desk</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body id="home">
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="i-pen" d="M13 6H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-8M17 3a2.8 2.8 0 0 1 4 4L12 16l-5 1 1-5ZM15 5l4 4"/>
+<path id="i-track" d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M7 10l2 2 4-4"/>
+<path id="i-chat" d="M20 14a5 5 0 0 1-5 5H9l-5 3 1-5a5 5 0 0 1-2-4V8a5 5 0 0 1 5-5h7a5 5 0 0 1 5 5zM8 9h7M8 13h4"/>
+<path id="i-warn" d="M10 4a2.3 2.3 0 0 1 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v4m0 4v.1"/>
+<path id="i-lock" d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+<path id="i-check" d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM7 12l3 3 7-7"/>
+<path id="i-spark" d="M10 3q0 9 8 9-8 0-8 9 0-9-8-9 8 0 8-9ZM19 2v6m-3-3h6m-3 11v5m-2.5-2.5h5"/>
+<path id="i-menu" d="M3 5h18M3 12h18M3 19h18"/>
+<path id="i-left" d="M21 12H3m7 7-7-7 7-7"/>
+<path id="i-right" d="M3 12h18m-7-7 7 7-7 7"/>
+<path id="i-x" d="M5 5l14 14M5 19 19 5"/>
+<path id="i-min" d="M4 12h16"/>
+<path id="i-expand" d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+<path id="i-reset" d="M3 3v6h6M3 9a9 9 0 1 1 1 9"/>
+<path id="i-send" d="M2 3l20 9-20 9 4-9zm4 9h16"/>
+<path id="i-list" d="M9 5H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-4M9 3h6v4H9zm-1 11 3 3 5-6"/>
+<path id="i-pin" d="M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/>
+<path id="i-basura" d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/>
+<path id="i-ilaw" d="M9 18q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4ZM10 21h4"/>
+<path id="i-kalsada" d="M8 3 3 21M16 3l5 18M12 4v3m0 4v3m0 4v3"/>
+<path id="i-kapayapaan" d="M12 2l9 4q0 13-9 16Q3 19 3 6ZM8 12l3 3 5-6"/>
+<path id="i-kalusugan" d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/>
+<path id="i-tubig" d="M12 2Q4 11 5 15a7 7 0 0 0 14 0q0-5-7-13ZM9 14q0 3 3 4"/>
+<path id="i-hayop" d="M6 18q6-14 12 0 1 4-6 2-7 2-6-2ZM9 4a1.5 2.5 0 1 0 .1 0M15 4a1.5 2.5 0 1 0 .1 0M4 9a1.5 2 0 1 0 .1 0M20 9a1.5 2 0 1 0 .1 0"/>
+<path id="i-iba" d="M4 4h16v16H4zM8 9h8m-8 5h5"/>
+</defs></svg>
+<a class="skip" href="#reportPanel">Lumaktaw sa pag-uulat</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a href="#home" class="brand"><img src="/logo.png" alt="" width="48" height="48"><span><strong id="brgyName">Barangay Sto. Niño</strong><small>Concern Desk</small></span></a>
+    <button id="menuBtn" class="square" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg></button>
+    <nav id="nav" aria-label="Pangunahing menu">
+      <a href="#home" aria-current="location">Home</a><a href="#reportPanel">Mag-report</a><a href="#board">Mga Ulat</a>
+      <button data-track>Subaybayan</button><button data-chat>Tulong AI</button>
+    </nav>
+    <a class="btn navAction" href="#reportPanel"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen"/></svg> Mag-report</a>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap heroGrid">
+      <div class="intro">
+        <div class="kicker"><span></span>Barangay Sto. Niño</div>
+        <h1 id="heroTitle">Ang iyong <em>boses,</em><br>mahalaga sa <br>komunidad.</h1>
+        <p>Iulat ang mga problema sa inyong lugar at subaybayan ang progreso ng iyong concern sa isang madali at organisadong paraan.</p>
+        <div class="actions">
+          <a href="#reportPanel" class="btn"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen"/></svg> Mag-report ng Concern</a>
+          <button class="btn alt" id="trackOpen"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-track"/></svg> Subaybayan ang Ulat</button>
+        </div>
+      </div>
+      <img class="scene" src="/community.svg" width="840" height="530" alt="Mga kabahayan, puno at jeepney sa tapat ng barangay hall">
+    </div>
+  </section>
+  <aside class="advisory"><div class="wrap"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-warn"/></svg><p>Para lamang sa mga <strong>non-emergency</strong> na concern sa komunidad. Kung may agarang panganib sa buhay o kaligtasan, <strong>tumawag agad sa 911.</strong></p></div></aside>
+  <section class="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <h2 id="howTitle">Paano ito gumagana?</h2>
+      <ol><li><div class="stepIcon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pen"/></svg><b>1</b></div><div><h3>Mag-ulat</h3><p>Ilarawan ang problema at ilagay kung saan ito nangyayari.</p></div></li>
+<li><div class="stepIcon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-list"/></svg><b>2</b></div><div><h3>Pagsusuri</h3><p>Maaaring tumulong ang AI sa pagbuo ng ulat. Susuriin ito ng kawani ng barangay.</p></div></li>
+<li><div class="stepIcon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-track"/></svg><b>3</b></div><div><h3>Subaybayan</h3><p>Gamitin ang ticket number at pribadong tracking code para makita ang progreso ng ulat.</p></div></li></ol>
+    </div>
+  </section>
+  <div class="tasks">
+  <section id="reportPanel" class="wrap" aria-labelledby="hReport" tabindex="-1">
+    <div class="reportBox">
+      <div id="reportIntro"><h2 id="hReport">Mag-report ng Concern</h2>
+        <p class="brief"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-warn"/></svg> Para sa non-emergency lamang. Kung may agarang panganib, tumawag sa 911.</p>
+        <ol id="steps" aria-label="Mga hakbang">
+          <li aria-current="step"><b>1</b>Ilarawan</li><li><b>2</b>Suriin</li><li><b>3</b>Kumpirmahin</li>
+        </ol>
+      </div>
+        <div class="notice notice-danger" id="emergencyNotice" role="alert" aria-live="assertive" hidden>Maaaring may agarang panganib sa buhay o kaligtasan. Tumawag agad sa 911 mula sa ligtas na lugar. Para lamang sa non-emergency ang sistemang ito. Hindi ito binabantayan bilang serbisyong pang-emergency. Huwag hintayin ang tugon dito. Walang awtomatikong tawag na ginawa.</div>
+
+        <section id="step1" aria-labelledby="storyHeading">
+          <h3 id="storyHeading" tabindex="-1">Ano ang nais mong iulat?</h3>
+          <label for="story">Ikuwento ang problema, kailan ito nagsimula, at saan ito nangyayari.</label>
+          <textarea id="story" maxlength="2000" autocomplete="off" rows="5" aria-describedby="storyTip storyCount" placeholder="Halimbawa: Tatlong araw nang hindi gumagana ang streetlight malapit sa basketball court sa Wawa."></textarea>
+          <div class="top"><small id="storyTip">Isang concern bawat ulat. Iwasang magsulat ng pribadong detalye.</small><small id="storyCount">0 / 2000</small></div>
+          <div class="actions">
+            <button class="btn" id="aiBtn" type="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spark"/></svg> Ayusin gamit ang AI</button>
+            <button class="btn alt" id="aiStop" type="button" hidden>Ihinto</button>
+            <button class="btn alt" type="button" id="manual">Punan nang mano-mano <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+          </div>
+          <p id="aiStatus" role="status"></p>
+          <div id="aiOut" role="status" aria-live="polite" hidden></div>
+          <button id="nextAI" type="button" class="btn" hidden>Suriin ang mga detalye <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+        </section>
+        <form id="form" novalidate autocomplete="off">
+          <section id="step2" hidden aria-labelledby="detailHeading">
+          <h3 id="detailHeading" tabindex="-1">Suriin ang mga detalye</h3>
+          <p class="hint">Itama ang impormasyon bago magpatuloy. Ang mga may markang opsyonal ay maaaring iwanang blangko.</p>
+          <p id="assessmentHint" class="notice notice-info"></p>
+          <h4><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg> Lokasyon</h4>
+          <div class="row two">
+            <label for="location">Lugar
+              <select id="location" required>
+                <option value="">Piliin</option>
+                <option>Wawa</option>
+                <option>Ilaya</option>
+                <option>Ibayo</option>
+                <option>Gomburza</option>
+                <option>Yagit (Pascor &amp; Gomburza Boundaries)</option>
+                <option>Pascor Drive Queensway (Near Strive)</option>
+                <option>Pascor Creekside</option>
+                <option>Pascor Drive(Kanto Banda)</option>
+              </select>
+            </label>
+            <label for="place">Karagdagang palatandaan (opsyonal)
+              <input type="text" id="place" maxlength="80" placeholder="Hal. tapat ng court">
+            </label>
+          </div>
+          <div class="row">
+            <h4><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-list"/></svg> Impormasyon ng concern</h4><label for="cat">Uri ng concern
+              <select required id="cat"></select>
+            </label>
+            <fieldset class="lbl"><legend>Antas ng pagkaapurahan</legend>
+              <div class="seg" id="urg">
+                <span class="u-mababa"><input type="radio" name="urg" id="u1" required value="mababa"><label for="u1">Mababa</label></span>
+                <span class="u-katamtaman"><input type="radio" name="urg" id="u2" value="katamtaman"><label for="u2">Katamtaman</label></span>
+                <span class="u-mataas"><input type="radio" name="urg" id="u3" value="mataas"><label for="u3">Mataas</label></span>
+              </div>
+              <small class="note">Ang pipiliin mo ay hiwalay sa mungkahi ng sistema at sa pasya ng opisyal.</small>
+            </fieldset>
+            <label for="title">Pamagat
+              <textarea id="title" rows="2" maxlength="90" placeholder="Maikling pamagat" required></textarea>
+            </label>
+            <label for="detail">Detalye
+              <textarea id="detail" rows="4" maxlength="800" placeholder="Ilarawan ang nangyari, gaano na katagal, at sino ang apektado." required></textarea>
+            </label>
+            <h4><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg> Impormasyon ng nag-uulat</h4><div class="row two">
+              <label for="phone">Numero ng cellphone
+                <input type="tel" id="phone" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="09XXXXXXXXX" aria-describedby="phoneHint" required>
+                <small class="note" id="phoneHint">Gamitin ang 09XXXXXXXXX o +639XXXXXXXXX. Kailangan sa follow-up at nakikita ng awtorisadong opisyal. Ang format lamang ang sinusuri, hindi ito bine-verify sa SMS. Hindi ganap na anonymous ang ulat.</small>
+              </label>
+              <label for="name">Pangalan (opsyonal, para lamang sa awtorisadong opisyal)
+                <input type="text" id="name" maxlength="50" placeholder="Hal. Maria D.">
+              </label>
+              <label class="check" for="anon" >
+                <input type="checkbox" id="anon"> Huwag isama ang pangalan ko sa ulat
+              </label>
+            </div>
+          </div>
+          <div class="actions split">
+            <button type="button" class="btn alt" id="toStory"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg> Bumalik</button>
+            <button type="button" class="btn" id="toReview">Suriin ang ulat <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button>
+          </div>
+          </section>
+          <section id="step3" aria-labelledby="reviewHeading" hidden>
+            <h3 tabindex="-1" id="reviewHeading">Kumpirmahin at ipadala</h3>
+            <dl id="summary" class="summary"></dl>
+            <h4><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg> Pribadong impormasyon</h4>
+            <dl id="privateSummary" class="summary"></dl>
+            <p class="notice notice-info">Ang aprubadong buod lamang at pampublikong detalye ang makikita sa board. Hindi inilalabas ang landmark o detalye ng nag-report. Awtorisadong kawani lamang ang makakakita ng buong ulat.</p>
+            <div class="actions split">
+              <button type="button" class="btn alt" id="editDetails"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg> Baguhin</button>
+              <button class="btn" id="submitBtn" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"/></svg> Ipadala ang concern</button>
+            </div>
+          </section>
+          <p class="err" id="formErr" role="alert"></p>
+        </form>
+        <div class="done" id="done" hidden>
+          <div class="successIcon"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-check"/></svg></div><h2 tabindex="-1" id="successTitle">Matagumpay na naipadala ang iyong concern!</h2>
+          <p id="reviewNotice" role="status" hidden></p>
+          <p id="receiptDate"></p>
+          <strong>Ticket number</strong>
+          <div class="ticket" id="ticketNo"></div>
+          <button class="btn alt" id="copyBtn" type="button">Kopyahin ang numero</button>
+          <strong>Private tracking code</strong>
+          <output id="issuedCode" class="ticket"></output>
+          <div class="actions">
+            <button class="btn alt" id="showIssued" aria-pressed="false">Ipakita ang code</button>
+            <button class="btn alt" id="copyCode">Kopyahin ang code</button>
+          </div>
+          <p role="status" id="copyNote"></p>
+          <p>Itago ang iyong ticket number at private tracking code. Kakailanganin mo ang mga ito upang makita ang pribadong progreso ng iyong concern.</p>
+          <strong>Huwag ibahagi ang iyong private tracking code sa ibang tao.</strong>
+          <p class="hint">Mananatiling pribado ang report habang sinusuri. Mawawala ang resibo matapos ang limang minutong walang aktibidad.</p>
+          <p>Hindi na ito maipapakita muli ng mga opisyal. I-save muna bago umalis.</p>
+          <label><input id="includeSecret" type="checkbox" autocomplete="off"> Isama ang pribadong code sa resibo. Itago nang ligtas ang kopya.</label>
+          <div class="actions">
+            <button class="btn alt" id="downloadReceipt">I-download ang resibo</button>
+            <button class="btn alt" id="printReceipt">I-print / I-save bilang PDF</button>
+            <button class="btn" id="trackNow">Subaybayan ang ulat</button>
+            <button class="btn alt" id="againBtn" type="button">Mag-report ulit</button>
+          </div>
+        </div>
+    </div>
+  </section>
+  <section class="wrap" id="board" tabindex="-1" aria-labelledby="hBoard">
+    <div class="top"><h2 id="hBoard">Mga Ulat sa Komunidad</h2><button class="btn alt" id="refreshBoard"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-reset"/></svg> I-refresh</button></div>
+    <p class="hint">Makikita rito ang mga ulat na naaprubahan para sa pampublikong pagpapakita.</p>
+    <div id="tally"></div>
+    <div class="filters">
+      <input type="text" id="fSearch" placeholder="Pamagat, lugar o ticket" aria-label="Hanapin ang pamagat, lugar o ticket">
+      <select id="fStatus" aria-label="Salain ayon sa status">
+        <option value="">Lahat ng status</option>
+        <option value="natanggap">Natanggap</option>
+        <option value="sinisiyasat">Sinisiyasat</option>
+        <option value="naaksyunan">Naaksyunan</option>
+        <option value="tapos">Tapos na</option>
+      </select>
+      <select id="fCat" aria-label="Salain ayon sa uri"></select>
+    </div>
+    <p id="boardNote" role="status">Kinukuha ang mga ulat…</p>
+    <div class="cards" id="cards" aria-busy="true"></div>
+    <div class="actions pager" id="pages" hidden><button class="btn alt" id="prevPage" aria-label="Nakaraang pahina"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-left"/></svg></button><span id="pageNo"></span><button class="btn alt" id="nextPage" aria-label="Susunod na pahina"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-right"/></svg></button></div>
+  </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <div><a href="#home" class="brand"><img src="/logo.png" alt="" width="44" height="44"><span><strong>Barangay Sto. Niño</strong><small>Concern Desk</small></span></a><p>Para sa pag-uulat at pagsubaybay ng mga non-emergency na concern sa komunidad.</p></div>
+  <nav aria-label="Mga link sa ibaba"><a href="#reportPanel">Mag-report</a><a href="#board">Mga Ulat</a><button data-track>Subaybayan</button><button data-chat>Tulong AI</button></nav>
+  <div><strong>Pagkapribado</strong><p>Hindi ipinapakita sa publiko ang pangalan, cellphone, pribadong palatandaan o orihinal na salaysay.</p><button id="adminEntry">Admin login</button></div>
+</div></footer>
+<button id="chatLaunch" aria-label="Tulong AI" data-chat aria-controls="tulong" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-chat"/></svg><span>Tulong AI</span></button>
+<div id="chatHost">
+<section id="tulong" aria-labelledby="hAsk" hidden>
+  <header><div class="top"><h2 id="hAsk"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-spark"/></svg> Tulong AI</h2>
+    <div class="tools"><button id="clearChat" title="Bagong usapan" aria-label="Bagong usapan"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-reset"/></svg></button><button id="expandChat" title="Palakihin" aria-label="Palakihin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-expand"/></svg></button><button id="minChat" title="Paliitin sa gilid" aria-label="Paliitin sa gilid"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-min"/></svg></button><button id="closeChat" title="Isara at linisin ang usapan" aria-label="Isara at linisin ang usapan"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-x"/></svg></button></div>
+  </div><p>Huwag maglagay ng pangalan, numero o pribadong code.</p></header>
+  <div id="chatFeed" tabindex="0" role="region" aria-label="Usapan"><div id="welcome"><h3>Magtanong kay Tulong AI</h3><p>Matutulungan kita sa pag-uulat ng mga problema sa komunidad, pagsubaybay ng iyong concern, at pag-unawa sa proseso ng pagresolba nito.</p></div>
+  <div class="log" id="log" role="log" aria-live="polite"></div>
+  <div class="chips" id="chips" aria-label="Mga mungkahing tanong"></div></div>
+  <p role="status" id="askStatus"></p><p class="err" id="askErr" role="alert"></p>
+  <button class="chip" id="retryChat" hidden>Subukan muli</button>
+  <form class="ask" id="askForm">
+    <textarea id="q" maxlength="500" rows="2" placeholder="I-type ang tanong mo" aria-label="Tanong" autocomplete="off" required></textarea>
+    <button class="btn" id="askBtn" type="submit" aria-label="Ipadala ang tanong"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-send"/></svg></button>
+  </form>
+</section></div>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle" aria-describedby="confirmText">
+  <h2 id="confirmTitle"></h2><p id="confirmText"></p>
+  <form method="dialog" class="actions"><button class="btn alt" id="keep" value="no" autofocus>Panatilihin</button><button class="btn" id="accept" value="yes">Gamitin ang mungkahi</button></form>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<dialog class="login-dialog" id="loginDialog" aria-labelledby="loginTitle">
+  <form id="loginForm" class="login-form">
+    <header class="top">
+      <h2 id="loginTitle">Admin login</h2>
+      <button class="btn alt" id="loginClose" type="button" aria-label="Isara">Isara</button>
+    </header>
+    <label for="lu">Username
+      <input type="text" id="lu" autocomplete="username" maxlength="50" required>
+    </label>
+    <label for="lp">Password
+      <input type="password" id="lp" autocomplete="current-password" maxlength="200" required>
+    </label>
+    <div class="actions">
+      <button class="btn" id="loginSubmit" type="submit">Mag-login</button>
+      <span class="err" id="loginErr" role="alert"></span>
+    </div>
+  </form>
+</dialog>
+
+<pre id="receiptPrint"></pre>
+<dialog id="chatLarge" aria-label="Tulong AI"></dialog>
+<dialog id="tracker" aria-labelledby="trackHeading">
+  <div class="top"><strong><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-lock"/></svg> Pribadong progreso</strong><button class="btn alt" id="trackExit">Isara</button></div>
+  <h2 id="trackHeading">Subaybayan ang Iyong Ulat</h2>
+  <p>Ilagay ang iyong ticket number at private tracking code upang makita ang kasalukuyang estado ng iyong ulat.</p>
+  <form id="trackForm" autocomplete="off">
+    <label>Ticket number<input type="text" id="trackTicket" required maxlength="15" autocapitalize="characters" spellcheck="false" placeholder="BRG-YYMMDD-XXXX"></label>
+    <label>Private tracking code<input id="trackCode" required maxlength="64" type="password" autocomplete="off" spellcheck="false" autocapitalize="off"></label>
+    <div class="actions">
+      <button class="btn alt" type="button" id="trackToggle" aria-pressed="false">Ipakita ang code</button>
+      <button class="btn" id="trackSubmit">Tingnan ang Status</button>
+      <button class="btn alt" type="button" id="trackClear">Linisin</button>
+    </div>
+  </form>
+  <p id="trackNotice" role="status"></p>
+  <div id="trackResult" tabindex="-1" hidden></div>
+  <p class="hint">Huwag ibahagi ang code. Linisin ang detalye bago umalis. Awtomatikong lilinisin ang pribadong pagtingin matapos ang limang minutong walang aktibidad.</p>
+  <button id="trackFinish" class="btn alt" hidden>Linisin at isara</button>
+  <p class="hint">Nawala ang iyong tracking code? Makipag-ugnayan sa barangay hall para sa wastong beripikasyon.</p>
+</dialog>
+<dialog id="progressDialog" aria-labelledby="progressHeading">
+  <h2 id="progressHeading">Progreso ng concern</h2>
+  <div id="progressBody" aria-live="polite"></div>
+  <form method="dialog"><button class="btn">Isara</button></form>
+</dialog>
+<script src="/safety.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
